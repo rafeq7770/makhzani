@@ -503,7 +503,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
     <div class="grid">
       <div><label for="name">اسم المحل</label><input id="name" autocomplete="off" dir="auto" placeholder="مثال: محلي"></div>
       <div><label for="sector">القطاع / النوع</label><input id="sector" autocomplete="off" dir="auto" placeholder="كافيه، مطعم، صالون، محل تجاري…"></div>
-      <div><label for="city">المدينة / المنطقة</label><input id="city" autocomplete="off" dir="auto" placeholder="القاهرة الجديدة…"></div>
+      <div><label for="city">المدينة / المنطقة</label><input id="city" autocomplete="off" dir="auto" placeholder="الرياض…"></div>
       <div><label for="audience">الجمهور المستهدف</label><input id="audience" autocomplete="off" dir="auto" placeholder="عائلات، طلاب، تجار…"></div>
       <div><label for="products">المنتجات/الخدمات</label><input id="products" autocomplete="off" dir="auto" placeholder="اللي بتبيعه"></div>
       <div><label for="pricing">الأسعار <span class="opt">(اختياري، حقيقي)</span></label><input id="pricing" autocomplete="off" dir="auto" placeholder="اتركه فاضي لو مش متأكد"></div>
@@ -1027,7 +1027,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
     </details>
       </details>
     <div class="sub" id="actionStatus" aria-live="polite"></div>
-    <div class="sub no-print" id="appVersion">إصدار التطبيق: v49 (محلي/PWA)</div>
+    <div class="sub no-print" id="appVersion">إصدار التطبيق: v50 (محلي/PWA)</div>
 <p class="foot no-print">صفحة محلية · صيغة (1)(2)(3) · تخصيص حسب مشكلتك وهدفك · قياس قبل/بعد + قياس أسبوعي · هامش/تعادل · أولويات أثر/جهد · خطة 7 أيام · وضع عميل · تصدير/استيراد JSON محلي · عمل أوفلاين اختياري · صفر تتبع · صفر توكنات · لا إرسال من التطبيق · لا تكلفة تشغيل · خدمة مدفوعة اختيارية · صفر تخزين تلقائي لبياناتك (الـ SW بيخزّن الصفحة فقط لو فعّلته) · لا تحقّق خارجي · لا أرقام مخترعة · لا وعد استرداد/ادعاء · أي إجراء خارجي يحتاج موافقة منفصلة · مسودة ليست نصيحة مالية/قانونية نهائية.</p>
 
   </section>
@@ -3043,7 +3043,7 @@ function deleteDraftSlot(){ const name=val('draftName');if(!name){setStatus('ا�
 
 // ---------- صفوف الأصناف الديناميكية (بدون سقف) ----------
 const INV_ROW_FIELDS = [
-  { k:'name', label:'اسم الصنف', ph:'مثال: أرز مصري', mode:'text', wide:true },
+  { k:'name', label:'اسم الصنف', ph:'مثال: أرز بسمتي', mode:'text', wide:true },
   { k:'qty', label:'الكمية في النظام', ph:'رقم', mode:'numeric' },
   { k:'move', label:'الحركة (لو مش عندك بيع يومي)', mode:'text', select:'move' },
   { k:'actual', label:'الكمية المعدودة فعليًا', ph:'فارغ = غير محدد', mode:'numeric' },
@@ -4540,29 +4540,29 @@ if (form) form.addEventListener('change', updateInputProgress);
 try { updateInputProgress(); } catch (e) {}
 
 const DEMO = {
-  name: 'كافيه النخيل (مثال تجريبي)', sector: 'كافيه', city: 'القاهرة الجديدة',
-  audience: 'شباب وطلبة', products: 'قهوة مختصة وحلويات', pricing: 'قهوة 45–70 (مثال)',
-  hours: '9ص–1ص', channels: 'إنستجرام + واتساب', sales: 'مبيعات يومية ~4000 (مثال)',
-  goal: 'زيادة الزيارات', notes: 'المنافسة عالية والزحمة وقت الذروة',
+  name: 'مقهى سدرة الروضة (مثال تجريبي)', sector: 'كافيه', city: 'الرياض — حي الروضة',
+  audience: 'موظفين وطلبة', products: 'قهوة مختصة وحلى', pricing: 'قهوة 14–22 ريال (مثال)',
+  hours: '6ص–12ص', channels: 'إنستجرام + سناب شات + واتساب', sales: 'مبيعات يومية ~3500 (مثال)',
+  goal: 'زيادة الزيارات', notes: 'المنافسة عالية والزحمة بعد صلاة العشاء',
   q_audience: 'yes', q_offer: 'yes', q_channel: 'yes', q_price: 'yes', q_measure: 'yes',
   q_peak: 'yes', q_returns: 'no', q_inventory: 'no', q_team: 'no', q_payment: 'no',
   problemOverride: '', problem2: '',
-  bv: '120', av: '165', bi: '25', ai: '40', bo: '15', ao: '22', bs: '3000', as: '4200',
+  bv: '760', av: '890', bi: '300', ai: '390', bo: '96', ao: '124', bs: '24500', as: '28200',
   periodBefore: '7 أيام', periodAfter: '7 أيام', source: 'يدوي', sample: 'مثال: 40 زيارة/فاتورة',
   expDays: '7', expMetric: 'auto', expThreshold: 'تحسّن مقاس في الزيارات', expFail: 'أعد القياس وأغيّر خطوة واحدة',
   owner: 'أنت', dailyTime: '20 دقيقة',
-  w1v: '260', w1i: '40', w1o: '20', w1s: '10000',
-  w2v: '290', w2i: '45', w2o: '22', w2s: '11000',
-  w3v: '330', w3i: '55', w3o: '26', w3s: '13000',
-  w4v: '360', w4i: '60', w4o: '28', w4s: '14000',
-  unitCost: '15', unitPrice: '45', fixedCost: '20000',
-  scenarioUnitCost: '12', scenarioUnitPrice: '48', scenarioFixedCost: '18000',
-  inv1name:'قهوة مختصة', inv1qty:'12', inv1daily:'8', inv1lead:'5', inv1safe:'3', inv1cost:'30',
-  inv2name:'حلويات', inv2qty:'40', inv2daily:'6', inv2lead:'4', inv2safe:'2', inv2cost:'12',
-  inv3name:'أكواب ورقية', inv3qty:'200', inv3daily:'25', inv3lead:'10', inv3safe:'7', inv3cost:'1.5',
-  inv4name:'شراب كراميل (ماركة وقفت)', inv4qty:'24', inv4sold:'0', inv4period:'30', inv4lead:'7', inv4safe:'5', inv4cost:'65',
-  inv5name:'أكياس تغليف هدايا', inv5qty:'300', inv5sold:'2', inv5period:'30', inv5lead:'7', inv5safe:'5', inv5cost:'4',
-  inv6name:'أكواب سيراميك للبيع', inv6qty:'40', inv6sold:'1', inv6period:'60', inv6lead:'10', inv6safe:'7', inv6cost:'85',
+  w1v: '780', w1i: '320', w1o: '98', w1s: '24500',
+  w2v: '820', w2i: '345', w2o: '105', w2s: '26200',
+  w3v: '860', w3i: '365', w3o: '112', w3s: '28100',
+  w4v: '890', w4i: '390', w4o: '124', w4s: '30800',
+  unitCost: '4.5', unitPrice: '16', fixedCost: '28000',
+  scenarioUnitCost: '4', scenarioUnitPrice: '17', scenarioFixedCost: '24000',
+  inv1name:'بن مختص (كيلو)', inv1qty:'18', inv1daily:'4', inv1lead:'5', inv1safe:'3', inv1cost:'85',
+  inv2name:'حلى طازج', inv2qty:'40', inv2daily:'6', inv2lead:'4', inv2safe:'2', inv2cost:'12',
+  inv3name:'أكواب ورقية', inv3qty:'400', inv3daily:'25', inv3lead:'10', inv3safe:'7', inv3cost:'0.35',
+  inv4name:'شراب كراميل (ماركة وقفت)', inv4qty:'24', inv4sold:'0', inv4period:'30', inv4lead:'7', inv4safe:'5', inv4cost:'38',
+  inv5name:'أكياس تغليف هدايا', inv5qty:'300', inv5sold:'2', inv5period:'30', inv5lead:'7', inv5safe:'5', inv5cost:'2.5',
+  inv6name:'أكواب سيراميك للبيع', inv6qty:'40', inv6sold:'1', inv6period:'60', inv6lead:'10', inv6safe:'7', inv6cost:'45',
   p1key: 'زحمة/وقت انتظار', p1impact: '5', p1effort: '2',
   p2key: 'جودة/إرجاع', p2impact: '4', p2effort: '4',
   p3key: 'سعر/تكلفة', p3impact: '3', p3effort: '2'
@@ -4570,6 +4570,8 @@ const DEMO = {
 const demoBtn = $('demo');
 if (demoBtn) demoBtn.addEventListener('click', function(){
   try {
+    // المثال التجريبي بتاع محل سعودي: بيحوّل العملة للريال السعودي الأول عشان كل الأرقام تطلع بالريال.
+    setCurrency('sar');
     Object.keys(DEMO).forEach(function(k){ if ($(k)) $(k).value = DEMO[k]; });
     runBuild();
     setStatus('اتملأ بمثال تجريبي — الأرقام للعرض فقط، مش بيانات محل حقيقي.');
