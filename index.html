@@ -4990,11 +4990,13 @@ try { if(document && document.documentElement && document.documentElement.setAtt
     if (session) {
       if (inEl) inEl.hidden = false;
       if (outEl) outEl.hidden = true;
+      if (el('mkzAcctSub')) el('mkzAcctSub').textContent = 'بياناتك محفوظة على حسابك على السيرفر — تفتحها من أي موبايل بنفس الحساب، ومش بتضيع لو المتصفح اتمسح.';
       if (el('mkzWho')) el('mkzWho').textContent = 'الحساب: ' + (session.user && session.user.email ? session.user.email : '');
       if (!offline) setPill(cloudReady ? 'متزامن ✓' : 'بيوصل بياناتك…', cloudReady ? 'ok' : '');
     } else {
       if (inEl) inEl.hidden = true;
       if (outEl) outEl.hidden = false;
+      if (el('mkzAcctSub')) el('mkzAcctSub').textContent = 'بياناتك دلوقتي على الجهاز ده بس. اعمل حساب وتبقى محفوظة على السيرفر: تفتحها من أي موبايل، ومش بتضيع لو المتصفح اتمسح أو الموبايل ضاع.';
       setPill(offline ? 'محلي — أوفلاين' : 'محلي فقط', offline ? 'warn' : '');
     }
     setSyncLine();
