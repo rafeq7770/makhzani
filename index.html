@@ -5080,6 +5080,12 @@ try { if(document && document.documentElement && document.documentElement.setAtt
       if (!same) writeJSON(BACKUP_KEY, { at: new Date().toISOString(), from: 'device', data: local.data });
     }
     if (typeof window.applyImported === 'function') window.applyImported(data, { silent: true });
+    var cloudCur = data && data.values ? data.values.currencySelect : '';
+    var curSel = el('currencySelect');
+    if (cloudCur && curSel && curSel.value !== cloudCur) {
+      if (typeof window.setCurrency === 'function') window.setCurrency(cloudCur);
+      else curSel.value = cloudCur;
+    }
     reRender();
   }
   function schedulePush(){
@@ -5094,6 +5100,8 @@ try { if(document && document.documentElement && document.documentElement.setAtt
     if (typeof window.collectData !== 'function') return Promise.resolve(false);
     pushing = true;
     var data = window.collectData();
+    var curSel = el('currencySelect');
+    if (curSel && data && data.values) data.values.currencySelect = curSel.value;
     return pushCloud(data).then(function(ok){
       pushing = false;
       setPill('متزامن ✓', 'ok'); setSyncLine();
