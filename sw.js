@@ -2,7 +2,7 @@
    الغرض: تخزين هيكل التطبيق (index.html + manifest + الأيقونات) عشان يفتح أوفلاين.
    ملاحظة: بيانات المخزون بتاعتك متخزنة في localStorage بتاع الصفحة نفسها،
    ومش بتتبعت ولا بتتخزن هنا. الكاش ده للصفحة بس. */
-const CACHE = 'makhzani-shell-v1';
+const CACHE = 'makhzani-shell-v2';
 const SHELL = [
   './',
   './index.html',

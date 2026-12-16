@@ -1,0 +1,13 @@
+import {connect} from './lib.mjs';
+const A=await connect(9222);
+await A.send('Log.enable');
+await A.goto('http://127.0.0.1:8123/');
+await A.sleep(4000);
+console.log('url', await A.eval('location.href'));
+console.log('title', await A.eval('document.title'));
+console.log('ready', await A.eval("document.documentElement.getAttribute('data-app-ready')"));
+console.log('hascloud', await A.eval('typeof window.MKZCloud'));
+console.log('collectData', await A.eval('typeof window.collectData'));
+console.log('body', (await A.eval('document.body.innerText')||'').slice(0,300));
+await A.shot('/tmp/mk/t/diag.png');
+A.close();

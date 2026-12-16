@@ -1,0 +1,14 @@
+import {connect} from './lib.mjs';
+const A=await connect(9222);
+await A.viewport();
+await A.goto('http://127.0.0.1:8080/');
+console.log('ready', await A.waitFor("document.documentElement.getAttribute('data-app-ready')==='1'",20000));
+console.log('state0',JSON.stringify(await A.eval('window.MKZCloud && window.MKZCloud.state()')));
+await A.eval("document.getElementById('demo').click(); 'clicked'");
+await A.sleep(800);
+console.log('kpi',await A.eval("document.getElementById('kpiDeadValue').textContent"));
+console.log('invfields', await A.eval("typeof INV_FIELDS!=='undefined'? JSON.stringify(INV_FIELDS) : 'n/a'"));
+console.log('autosave', await A.eval("document.getElementById('autosaveStatus').textContent"));
+console.log('shopname', await A.eval("document.getElementById('shopName')?.value"));
+await A.shot('/tmp/mk/t/a0.png');
+A.close();
