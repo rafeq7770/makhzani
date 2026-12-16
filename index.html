@@ -382,7 +382,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
       <button class="btn ghost" id="dashDemo" type="button">جرّب بمثال</button>
     </div>
     <p class="hero-hint" id="dashEmpty">أضف أصنافك (أو ارفع CSV من شاشة الأصناف) والرقم يظهر في أقل من 3 دقايق.</p>
-    <p class="hero-saved sub" id="autosaveStatus">لسه مفيش حفظ — أي خانة بتكتبها بتتحفظ على جهازك تلقائيًا.</p>
+    <p class="hero-saved sub" id="autosaveStatus">لسه مفيش حفظ — أي خانة بتكتبها بتتحفظ على الجهاز ده أول ما تكتبها.</p>
     <p class="hero-saved sub" id="mkzDashSync" role="status" aria-live="polite"></p>
     <div class="out hero-proof" id="proofLoopBox">لسه مفيش تقرير أول محفوظ. أول ما تحسب بأصناف حقيقية هنسجّل تقرير، وفي الفتحة الجاية هنقارن.</div>
     <div class="formula-box" id="kpiFormula" hidden>
@@ -463,7 +463,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
         <button class="btn ghost" id="inventoryUndo" type="button" disabled aria-disabled="true">تراجع عن آخر تغيير</button>
         <input id="inventoryCsvFile" type="file" accept=".csv,text/csv" class="inventory-file-input">
       </div>
-      <p class="sub">CSV محلي فقط: أول صف أسماء الأعمدة (نفس أسماء الحقول). القيم غير الرقمية تُرفض. الاستيراد يستبدل صفوف المخزون الحالية — استخدم «تراجع» لو أردت الرجوع.</p>
+      <p class="sub">CSV من ملف على جهازك: أول صف أسماء الأعمدة (نفس أسماء الحقول). القيم غير الرقمية تُرفض. الاستيراد يستبدل صفوف المخزون الحالية — استخدم «تراجع» لو أردت الرجوع.</p>
       <div id="inventoryRows"></div>
       <div class="rowbar no-print">
         <button class="btn ghost" id="invAddRow" type="button">+ أضف صنف</button>
@@ -487,11 +487,11 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
   <div class="client-banner" id="clientBanner" role="status">عرض عميل — مسودة استشارية · الأرقام من صاحب المحل وغير متحقّقة · مفيش وعد نتيجة · الحقول الداخلية والتكاليف مخفية.</div>
 
   <section class="card screen no-print internal" id="inputCard">
-    <h1>بيانات المحل <span class="tag">محلي · دقة · لا تخمين</span></h1>
-    <p class="sub"><b>بيدرس حالة المحل</b> من بياناتك، وبيقترح <b>الاقتراح الصحيح</b> + <b>خطة تنفيذ متخصصة</b> حسب <b>مشكلتك وهدفك</b>، مع <b>سبب الاختيار</b> و<b>قياس قبل/بعد يدوي</b>. مش بيطلب أرقام مخترعة، ولا يرسل بياناتك.</p>
+    <h1>بيانات المحل <span class="tag">دقة · لا تخمين</span></h1>
+    <p class="sub"><b>بيدرس حالة المحل</b> من بياناتك، وبيقترح <b>الاقتراح الصحيح</b> + <b>خطة تنفيذ متخصصة</b> حسب <b>مشكلتك وهدفك</b>، مع <b>سبب الاختيار</b> و<b>قياس قبل/بعد يدوي</b>. مش بيطلب أرقام مخترعة، ولا يرسل بياناتك لأي حد غير حسابك.</p>
     <details>
       <summary>تفاصيل الصدق والحدود</summary>
-      <p class="sub"><b>صادق:</b> لا تحقّق خارجي، لا أرقام مخترعة، لا تقييم/«ثقة» بلا قياس، لا وعد استرداد/ادعاء، لا نصيحة مالية/قانونية نهائية، لا إرسال من التطبيق، لا تكلفة تشغيل، خدمة مدفوعة اختيارية، صفر تتبّع، صفر أسرار، لا شيء يُخزَّن تلقائيًا؛ أي حقل فاضي يفضل «غير محدد»؛ مسودة تحتاج مراجعتك؛ النتيجة محدودة بدقة بياناتك. الشكل الأصلي <b>(1)(2)(3)</b>. <b>مش بطابق أي تطبيق خارجي بالظبط.</b></p>
+      <p class="sub"><b>صادق:</b> لا تحقّق خارجي، لا أرقام مخترعة، لا تقييم/«ثقة» بلا قياس، لا وعد استرداد/ادعاء، لا نصيحة مالية/قانونية نهائية، لا إرسال من التطبيق لأي حد غير حسابك، لا تكلفة تشغيل، خدمة مدفوعة اختيارية، صفر تتبّع، صفر أسرار، الحفظ تلقائي على جهازك وعلى حسابك؛ أي حقل فاضي يفضل «غير محدد»؛ مسودة تحتاج مراجعتك؛ النتيجة محدودة بدقة بياناتك. الشكل الأصلي <b>(1)(2)(3)</b>. <b>مش بطابق أي تطبيق خارجي بالظبط.</b></p>
     </details>
 
     <noscript><p class="sub amber my8">⚠️ الـ <b lang="en">JavaScript</b> متوقف. الأداة محلية وتحتاج <b lang="en">JS</b> لتوليد النتيجة؛ فعّله أو استخدم متصفح حديث. مفيش شبكة ومفيش إرسال.</p></noscript>
@@ -771,7 +771,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
       <button class="btn ghost" id="importTrigger" type="button">استيراد بيانات (JSON)</button>
       <input id="importFile" type="file" accept="application/json,.json" class="visually-hidden">
     </div>
-    <p class="sub">تصدير/استيراد محلي بالكامل: الملف بيتنزّل على جهازك أو بيتقرأ من جهازك — مفيش رفع ولا إرسال. الاستيراد بيستبدل قيم الحقول المعروفة فقط.</p>
+    <p class="sub">تصدير/استيراد على جهازك: الملف بيتنزّل على جهازك أو بيتقرأ من جهازك، ومش بيتبعت لحسابك. الاستيراد بيستبدل قيم الحقول المعروفة فقط.</p>
 
     <details class="no-print">
       <summary>مسودات متعددة محلية (حفظ يدوي فقط)</summary>
@@ -957,7 +957,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
       <summary>الدليل الكامل (الحقول + النتائج + الكلمات)</summary>
 
     <h2 id="quickStartTitle" class="mt0">ابدأ من هنا</h2>
-    <p class="sub">تطبيق محلي يحوّل بيانات محلك إلى <b>مسودة</b> تحتوي: <b>أولوية + سبب + خطوة تنفيذ + طريقة قياس</b>. لا يخترع أرقاماً، لا يرسل بيانات، ولا يضمن نتيجة.</p>
+    <p class="sub">تطبيق محلي يحوّل بيانات محلك إلى <b>مسودة</b> تحتوي: <b>أولوية + سبب + خطوة تنفيذ + طريقة قياس</b>. لا يخترع أرقاماً، لا يرسل بياناتك لأي حد غير حسابك، ولا يضمن نتيجة.</p>
 
     <ol class="quick-steps">
       <li><b>عبّي أساسيات محلك</b>: الاسم، القطاع، المدينة، الجمهور، المنتجات، الساعات، القنوات، الهدف. الحقول الفارغة تبقى «غير محدد».</li>
@@ -1035,8 +1035,8 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
         <li><b>ApplyTop</b>: يختار أعلى مشكلة في لوحة الأولويات.</li>
         <li><b>Download / Copy / Print</b>: تقرير.</li>
         <li><b>Client Mode</b>: يخفي الحقول الداخلية/التكاليف.</li>
-        <li><b>JSON export/import</b>: محلي فقط.</li>
-        <li><b>Offline</b>: يخزن shell الصفحة إن اخترت، ولا يخزن بياناتك تلقائياً.</li>
+        <li><b>JSON export/import</b>: على جهازك، ومش بيتبعت لحسابك.</li>
+        <li><b>Offline</b>: الصفحة وبياناتك محفوظين على جهازك، والمزامنة بتحصل لما النت يرجع.</li>
       </ul>
 
       <h2>الكلمات</h2>
@@ -1053,8 +1053,8 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
     </details>
       </details>
     <div class="sub" id="actionStatus" aria-live="polite"></div>
-    <div class="sub no-print" id="appVersion">إصدار التطبيق: v50 (محلي/PWA)</div>
-<p class="foot no-print">صفحة محلية · صيغة (1)(2)(3) · تخصيص حسب مشكلتك وهدفك · قياس قبل/بعد + قياس أسبوعي · هامش/تعادل · أولويات أثر/جهد · خطة 7 أيام · وضع عميل · تصدير/استيراد JSON محلي · عمل أوفلاين اختياري · صفر تتبع · صفر توكنات · لا إرسال من التطبيق · لا تكلفة تشغيل · خدمة مدفوعة اختيارية · صفر تخزين تلقائي لبياناتك (الـ SW بيخزّن الصفحة فقط لو فعّلته) · لا تحقّق خارجي · لا أرقام مخترعة · لا وعد استرداد/ادعاء · أي إجراء خارجي يحتاج موافقة منفصلة · مسودة ليست نصيحة مالية/قانونية نهائية.</p>
+    <div class="sub no-print" id="appVersion">إصدار التطبيق: v54 (PWA · مزامنة)</div>
+<p class="foot no-print">صفحة محلية · صيغة (1)(2)(3) · تخصيص حسب مشكلتك وهدفك · قياس قبل/بعد + قياس أسبوعي · هامش/تعادل · أولويات أثر/جهد · خطة 7 أيام · وضع عميل · تصدير/استيراد JSON محلي · عمل أوفلاين اختياري · صفر تتبع · لا إرسال من التطبيق · لا تكلفة تشغيل · خدمة مدفوعة اختيارية · حفظ تلقائي على جهازك وعلى حسابك (الـ SW بيخزّن الصفحة كمان) · لا تحقّق خارجي · لا أرقام مخترعة · لا وعد استرداد/ادعاء · أي إجراء خارجي يحتاج موافقة منفصلة · مسودة ليست نصيحة مالية/قانونية نهائية.</p>
 
   </section>
 
@@ -2094,7 +2094,7 @@ function doExportData(){
     a.download = 'makhzani-data-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
     setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
-    setStatus('تم تجهيز ملف البيانات (JSON) للتنزيل — محلي بالكامل، مفيش رفع.'); if (typeof markDraftClean==='function') markDraftClean();
+    setStatus('تم تجهيز ملف البيانات (JSON) للتنزيل على جهازك.'); if (typeof markDraftClean==='function') markDraftClean();
   } catch (e) {
     setStatus('مش قادر أجهّز ملف البيانات: ' + shortErr(e));
   }
@@ -2170,7 +2170,7 @@ function setClientMode(on){
 }
 function enableOffline(){
   if (typeof location !== 'undefined' && location.protocol === 'file:') {
-    setStatus('نسخة الملف الواحد بتشتغل من غير سيرفر، فالأوفلاين مش محتاج تفعيل — الملف نفسه على جهازك.');
+    setStatus('التطبيق بيشتغل من غير نت، والأوفلاين مش محتاج تفعيل — بياناتك على جهازك وبتتزامن لما النت يرجع.');
     return;
   }
   if (typeof navigator === 'undefined' || !navigator.serviceWorker || typeof navigator.serviceWorker.register !== 'function') {
@@ -2181,7 +2181,7 @@ function enableOffline(){
     navigator.serviceWorker.register('sw.js', { scope:'./' }).then(function(){
       if (typeof caches !== 'undefined' && caches && typeof caches.match === 'function') {
         return caches.match('index.html').then(function(hit){
-          if (hit) setStatus('تم تفعيل وضع الأوفلاين — نسخة الصفحة الأساسية محفوظة. لن يتم تخزين بياناتك ولا إرسالها تلقائيًا.');
+          if (hit) setStatus('تم تفعيل وضع الأوفلاين — نسخة الصفحة الأساسية محفوظة. بياناتك بتتحفظ على جهازك وبتتزامن مع حسابك.');
           else setStatus('تم تسجيل وضع الأوفلاين، لكن نسخة الصفحة الأساسية غير مؤكدة في الكاش بعد. افتح الصفحة على اتصال ثم أعد المحاولة.');
         }).catch(function(){
           setStatus('تم تسجيل وضع الأوفلاين (بيتجهّز). تأكد بعد إعادة الفتح بدون اتصال أن الصفحة الأساسية متاحة.');
@@ -2671,7 +2671,7 @@ let inventoryUndoStack = [];
 function inventorySnapshot(){ const snap={}; INV_IDS.forEach(function(id){ if($(id)) snap[id]=$(id).value; }); return snap; }
 function setInventoryUndoState(){ const b=$('inventoryUndo'); if(!b) return; if(inventoryUndoStack.length){ b.disabled=false; b.removeAttribute('aria-disabled'); } else { b.disabled=true; b.setAttribute('aria-disabled','true'); } }
 function pushInventoryUndo(){ try{ inventoryUndoStack.push(inventorySnapshot()); if(inventoryUndoStack.length>5) inventoryUndoStack.shift(); setInventoryUndoState(); }catch(e){} }
-function undoInventory(){ if(!inventoryUndoStack.length){ setStatus('لا يوجد تغيير للتراجع عنه.'); return; } const snap=inventoryUndoStack.pop(); for(const id in snap){ if($(id)) $(id).value=snap[id]; } setInventoryUndoState(); validateInventoryFieldValues(); refreshInventoryViews(); if(typeof markDraftDirty==='function') markDraftDirty(); setStatus('تم التراجع عن آخر تغيير في المخزون (محلي فقط).'); }
+function undoInventory(){ if(!inventoryUndoStack.length){ setStatus('لا يوجد تغيير للتراجع عنه.'); return; } const snap=inventoryUndoStack.pop(); for(const id in snap){ if($(id)) $(id).value=snap[id]; } setInventoryUndoState(); validateInventoryFieldValues(); refreshInventoryViews(); if(typeof markDraftDirty==='function') markDraftDirty(); setStatus('تم التراجع عن آخر تغيير في المخزون.'); }
 function refreshInventoryViews(){ if(typeof renderInventory==='function') renderInventory(); if(typeof renderStockCheckSheet==='function') renderStockCheckSheet(); if(typeof renderReorderDraft==='function') renderReorderDraft(); if(typeof renderSectorKpis==='function') renderSectorKpis(); if(typeof renderInventoryProfitability==='function') renderInventoryProfitability(); if(typeof renderInventoryDashboard==='function') renderInventoryDashboard(); }
 function validateInventoryField(el){
   if(!el) return false;
@@ -2706,7 +2706,7 @@ function exportInventoryCsv(){
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a'); a.href=url; a.download='makhzani-inventory-'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
     setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },1000);
-    setStatus('تم تجهيز CSV للمخزون — محلي فقط. لا رفع.');
+    setStatus('تم تجهيز CSV للمخزون على جهازك.');
   }catch(e){ setStatus('تعذّر تصدير CSV: '+shortErr(e)); }
 }
 function parseCsvText(text){
@@ -2794,7 +2794,7 @@ function importInventoryCsv(file){
       const droppedRows=0;
       const dataRows=allRows;
       if(!dataRows.length) throw new Error('مفيش صفوف بيانات');
-      const msg='استيراد '+dataRows.length+' صف CSV؟ سيستبدل صفوف المخزون الحالية (يمكنك التراجع بعده). محلي فقط.';
+      const msg='استيراد '+dataRows.length+' صف CSV؟ سيستبدل صفوف المخزون الحالية (يمكنك التراجع بعده).';
       if(typeof confirmAction==='function' && !confirmAction(msg)){ setStatus('تم إلغاء الاستيراد.'); return; }
       pushInventoryUndo();
       const parsed=dataRows.map(function(r){
@@ -2809,7 +2809,7 @@ function importInventoryCsv(file){
       writeRowValues(parsed);
       const bad=validateInventoryFieldValues();
       refreshInventoryViews(); if(typeof markDraftDirty==='function') markDraftDirty();
-      setStatus('تم استيراد '+dataRows.length+' صف من CSV.'+(unknown.length ? (' أعمدة اتجاهلت: '+unknown.slice(0,4).join('، ')+'.') : '')+' راجع الأرقام ثم ابنِ النتيجة — أي صف ناقص بيانات أو فيه رقم غلط هيظهر في التنبيه فوق. محلي فقط؛ لا رفع.'+(bad.length ? (' قيم غير رقمية: '+bad.slice(0,4).join(', ')) : ''));
+      setStatus('تم استيراد '+dataRows.length+' صف من CSV.'+(unknown.length ? (' أعمدة اتجاهلت: '+unknown.slice(0,4).join('، ')+'.') : '')+' راجع الأرقام ثم ابنِ النتيجة — أي صف ناقص بيانات أو فيه رقم غلط هيظهر في التنبيه فوق. الملف من جهازك ومش بيتبعت لحسابك.'+(bad.length ? (' قيم غير رقمية: '+bad.slice(0,4).join(', ')) : ''));
     }catch(e){ setStatus('تعذّر استيراد CSV: '+shortErr(e)); }
   };
   reader.onerror=function(){ setStatus('تعذّر قراءة الملف.'); };
@@ -4829,7 +4829,7 @@ function autosaveNow(){
     localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(payload));
     autosaveDirty = false;
     lastAutosaveAt = payload.savedAt;
-    setAutosaveStatus('محفوظ تلقائيًا على جهازك · آخر حفظ ' + clockText(payload.savedAt));
+    setAutosaveStatus('محفوظ · آخر حفظ ' + clockText(payload.savedAt));
     try { if (typeof markDraftClean === 'function') markDraftClean(); } catch(e) {}
     try { if (typeof saveProofSnapshot === 'function') saveProofSnapshot(); } catch(e) {}
   } catch(e) {
@@ -4851,7 +4851,7 @@ function restoreAutosave(){
     if(typeof applyImported === 'function') applyImported(payload.data, { silent:true });
     lastAutosaveAt = payload.savedAt || null;
     autosaveDirty = false;
-    if (lastAutosaveAt) setAutosaveStatus('استرجعت آخر نسخة محفوظة على جهازك · آخر حفظ ' + clockText(lastAutosaveAt));
+    if (lastAutosaveAt) setAutosaveStatus('استرجعت آخر نسخة محفوظة على الجهاز · آخر حفظ ' + clockText(lastAutosaveAt));
     else setAutosaveStatus('استرجعت آخر نسخة محفوظة على جهازك.');
   } catch(e) {}
 }
