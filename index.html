@@ -5087,6 +5087,7 @@ try { if(document && document.documentElement && document.documentElement.setAtt
       else curSel.value = cloudCur;
     }
     reRender();
+    try { if (typeof window.autosaveNow === 'function') window.autosaveNow(); } catch(e){}
   }
   function schedulePush(){
     if (!session || !cloudReady) return;
