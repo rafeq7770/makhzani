@@ -342,6 +342,8 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
   #printReport .rep-foot{margin-top:10px;font-size:9.5px;color:#444;border-top:1px solid #bbb;padding-top:6px}
 }
 
+.credit{margin:8px 0 0;font-size:12.5px;font-weight:700;color:#0f766e;text-align:center}
+.rep-credit{margin-top:16px;font-size:11px;font-weight:700;color:#0f766e;text-align:center}
 </style>
 </head>
 <body>
@@ -775,7 +777,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
 
     <details class="no-print">
       <summary>مسودات متعددة محلية (حفظ يدوي فقط)</summary>
-      <p class="sub">تُحفظ على هذا المتصفح فقط بزر الحفظ. لا cloud، لا إرسال، لا حفظ تلقائي. لا تكتب أسرارًا أو بيانات حساسة.</p>
+      <p class="sub">المسودات دي بتتحفظ على المتصفح ده بس بزر الحفظ، ومش بتتزامن مع حسابك. متكتبش أسرار أو بيانات حساسة.</p>
       <div class="grid"><div><label for="draftName">اسم المسودة</label><input id="draftName" autocomplete="off" dir="auto" placeholder="مسودة 1"></div></div>
       <div class="btnrow"><button class="btn ghost" id="saveDraftSlot" type="button">حفظ محلي</button><button class="btn ghost" id="loadDraftSlot" type="button">فتح</button><button class="btn ghost" id="deleteDraftSlot" type="button">حذف</button><button class="btn ghost" id="refreshDraftSlots" type="button">تحديث القائمة</button></div>
       <div class="out" id="draftSlots">اضغط “تحديث القائمة”.</div>
@@ -1054,6 +1056,7 @@ input.is-derived::placeholder{color:#1d4ed8;opacity:1;font-weight:700}
       </details>
     <div class="sub" id="actionStatus" aria-live="polite"></div>
     <div class="sub no-print" id="appVersion">إصدار التطبيق: v54 (PWA · مزامنة)</div>
+    <p class="credit no-print">رفيق · عمر خالد — 01213913507</p>
 <p class="foot no-print">صفحة محلية · صيغة (1)(2)(3) · تخصيص حسب مشكلتك وهدفك · قياس قبل/بعد + قياس أسبوعي · هامش/تعادل · أولويات أثر/جهد · خطة 7 أيام · وضع عميل · تصدير/استيراد JSON محلي · عمل أوفلاين اختياري · صفر تتبع · لا إرسال من التطبيق · لا تكلفة تشغيل · خدمة مدفوعة اختيارية · حفظ تلقائي على جهازك وعلى حسابك (الـ SW بيخزّن الصفحة كمان) · لا تحقّق خارجي · لا أرقام مخترعة · لا وعد استرداد/ادعاء · أي إجراء خارجي يحتاج موافقة منفصلة · مسودة ليست نصيحة مالية/قانونية نهائية.</p>
 
   </section>
@@ -2924,6 +2927,9 @@ function stockCheckSheet(){
   if(rejected.length){ lines.push('- صفوف مستبعدة: ' + rejected.join(' | ')); }
   lines.push('');
   lines.push('**موافقة منفصلة مطلوبة قبل أي طلب/صرف. لا أسعار أو موردين أو كميات مخترعة.**');
+  lines.push('');
+  lines.push('---');
+  lines.push('رفيق · عمر خالد — 01213913507');
   return lines.join(NL);
 }
 
@@ -3351,6 +3357,7 @@ function buildPrintReport(){
   box.appendChild(ol);
 
   box.appendChild(printEl('p', 'الأرقام كلها من اللي انت كتبته. أي خانة فاضية مكتوب عليها «ناقص» ومش بيتم تخمينها. التصنيف «بالحركة» معناه إن مفيش بيع يومي مسجّل، فاعتمدنا على اختيارك للحركة. لو «متوسط البيع اليومي» فاضي وعندك «كمية مبيعة في الفترة» و«مدة الفترة»، البيع اليومي بيتحسب = المبيعة ÷ مدة الفترة.', 'rep-foot'));
+  box.appendChild(printEl('p', 'رفيق · عمر خالد — 01213913507', 'rep-credit'));
   return box;
 }
 
@@ -4211,7 +4218,7 @@ async function doCopyReorder(){
   setStatus(ok ? 'تم نسخ مسودة الطلبية.' : 'النسخ غير متاح — استخدم التحميل أو الطباعة.');
 }
 function doDownloadReorder(){
-  const text = $('reorderDraft') ? $('reorderDraft').textContent : '';
+  const text = ($('reorderDraft') ? $('reorderDraft').textContent : '') + '\n\n---\n\nرفيق · عمر خالد — 01213913507\n';
   if (!text) { setStatus('شغّل التحليل الأول.'); return; }
   try {
     if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL || typeof document.createElement !== 'function') { setStatus('التنزيل غير متاح — استخدم النسخ.'); return; }
@@ -4360,7 +4367,11 @@ function reportText(){
     '```',
     '',
     '- أي إرسال/نشر/رفع خارجي يحتاج موافقة منفصلة تسمّي الملف + المتلقي + الوجهة + القناة.',
-    '- لا تكلفة تشغيل/تتبّع/أسرار/تخزين تلقائي؛ مفيش إرسال من الأداة؛ الخدمة المدفوعة اختيارية.',
+    '- لا تكلفة تشغيل/تتبّع/أسرار؛ البيانات بتتحفظ على جهازك وعلى حسابك؛ الخدمة المدفوعة اختيارية.',
+    '',
+    '---',
+    '',
+    'رفيق · عمر خالد — 01213913507',
     ''
   ];
   if (clientModeOn) {

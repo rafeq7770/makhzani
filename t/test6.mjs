@@ -1,0 +1,15 @@
+import {connect} from './lib.mjs';
+const p=await connect(9222); await p.viewport();
+await p.goto('http://127.0.0.1:8123/');
+await p.waitFor("document.documentElement.getAttribute('data-app-ready')==='1'",20000);
+await p.eval("document.getElementById('demo').click(); 'ok'");
+await p.sleep(800);
+await p.eval("(function(){const b=document.getElementById('go'); if(b) b.click(); return 'go';})()");
+await p.sleep(2500);
+console.log('resultVisible:', await p.eval("!document.getElementById('resultCard').hidden"));
+console.log('mdTail:', await p.eval("(function(){const t=reportText(); return t? t.slice(-90):'EMPTY';})()"));
+console.log('mdHasCredit:', await p.eval("reportText().indexOf('رفيق · عمر خالد — 01213913507')>-1"));
+console.log('printHasCredit:', await p.eval("(function(){buildPrintReport(); return document.getElementById('printReport').textContent.indexOf('رفيق · عمر خالد — 01213913507')>-1;})()"));
+console.log('stockTail:', await p.eval("stockCheckSheet().slice(-60)"));
+console.log('footerCredit:', await p.eval("document.querySelector('.credit')? document.querySelector('.credit').textContent : 'MISSING'"));
+p.close();

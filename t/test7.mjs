@@ -1,0 +1,12 @@
+import {connect} from './lib.mjs';
+const p=await connect(9222); await p.viewport();
+await p.goto('http://127.0.0.1:8123/');
+await p.waitFor("document.documentElement.getAttribute('data-app-ready')==='1'",20000);
+console.log('footer:', await p.eval("JSON.stringify((document.querySelector('.credit')||{}).textContent||'MISSING')"));
+await p.eval("document.getElementById('demo').click(); 'ok'"); await p.sleep(700);
+await p.eval("document.getElementById('go').click(); 'ok'"); await p.sleep(2200);
+const st=await p.eval("JSON.stringify(stockCheckSheet().slice(-80))");
+console.log('stockTail:', st);
+const rt=await p.eval("JSON.stringify(reportText().slice(-80))");
+console.log('mdTail:', rt);
+p.close();
